@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            background-color: #e3f2fd;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-container {
+            width: 55%;
+            margin: 40px auto;
+            padding: 25px;
+            background: #9595a6;
+            /* border-radius: 12px; */
+            box-shadow: 0 4px 20px rgba(0, 0, 90, 0.2);
+            display: flex;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #986f3d;
+        }
+
+        .form-flex {
+            display: flex;
+            justify-content: space-between;
+            gap: 250px;
+        }
+
+        .left, .right {
+            width: 100%;
+        }
+
+        label {
+            font-weight: bold;
+            color: #000000;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"] {
+            width: 160%;
+            padding: 15px;
+            margin-top: 6px;
+            border: 1px solid #c18e4b;
+            border-radius: 6px;
+            background-color: #f1f8ff;
+
+        }
+
+        input:focus {
+            border-color: #a13c0d;
+            box-shadow: 0 0 5px rgba(134, 84, 22, 0.4);
+            outline: none;
+            background-color: #ffffff;
+        }
+
+        .form-check {
+            margin-top: 10px;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .register-btn {
+            background-color: #a1590d;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            background-color: #08306b;
+        }
+
+        /* Validation styles */
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: -5px;
+            margin-bottom: 8px;
+        }
+
+        .success {
+            color: green;
+            font-size: 13px;
+            margin-top: -5px;
+            margin-bottom: 8px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <form id="regForm" novalidate>
+        <h1>Registration</h1>
+
+        <div class="form-flex">
+            <div class="left">
+                <label>Full Name:</label><br>
+                <input type="text" id="fullName" placeholder="Enter your full name">
+                <div class="error" id="nameError"></div><br>
+
+                <label>Email:</label><br>
+                <input type="email" id="email" placeholder="Enter your email">
+                <div class="error" id="emailError"></div><br>
+
+                <label>Password:</label><br>
+                <input type="password" id="password" placeholder="Enter your password">
+                <div class="error" id="passError"></div><br>
+
+                
+            </div>
+
+            <div class="right">
+                <label>Username:</label><br>
+                <input type="text" id="username" placeholder="Enter your username">
+                <div class="error" id="userError"></div><br>
+
+                <label>Phone Number:</label><br>
+                <input type="tel" id="phone" placeholder="Enter your phone number">
+                <div class="error" id="phoneError"></div><br>
+
+                <label>Confirm Password:</label><br>
+                <input type="password" id="confirmpass" placeholder="Re-enter your password">
+                <div class="error" id="cpassError"></div><br>
+                
+            </div>
+        </div>
+        <label>Gender:</label><br>
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female"> Female
+                <input type="radio" name="gender" value="Prefer not to say">Prefer not to say
+                <div class="error" id="genderError"></div><br>
+
+        <div class="btn-container">
+            <button type="submit" class="register-btn">Register</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    document.getElementById("regForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let valid = true;
+
+        let name = document.getElementById("fullName");
+        let email = document.getElementById("email");
+        let username = document.getElementById("username");
+        let phone = document.getElementById("phone");
+        let password = document.getElementById("password");
+        let cpass = document.getElementById("confirmpass");
+        let gender = document.querySelector('input[name="gender"]:checked');
+
+        document.querySelectorAll(".error").forEach(el => el.innerHTML = "");
+
+        if (name.value.trim() === "") {
+            document.getElementById("nameError").innerHTML = "Full Name is required.";
+            valid = false;
+        }
+
+        if (email.value.trim() === "") {
+            document.getElementById("emailError").innerHTML = "Email is required.";
+            valid = false;
+        }
+
+        if (username.value.trim() === "") {
+            document.getElementById("userError").innerHTML = "Username is required.";
+            valid = false;
+        }
+
+        if (phone.value.trim().length < 10) {
+            document.getElementById("phoneError").innerHTML = "Enter a valid 10-digit phone number.";
+            valid = false;
+        }
+
+        if (password.value.trim().length < 6) {
+            document.getElementById("passError").innerHTML = "Password must be at least 6 characters.";
+            valid = false;
+        }
+
+        if (cpass.value !== password.value) {
+            document.getElementById("cpassError").innerHTML = "Passwords do not match.";
+            valid = false;
+        }
+
+        if (!gender) {
+            document.getElementById("genderError").innerHTML = "Please select a gender.";
+            valid = false;
+        }
+
+        if (valid) {
+            alert("Registration Successful!");
+        }
+    });
+</script>
+
+</body>
+</html>
+
